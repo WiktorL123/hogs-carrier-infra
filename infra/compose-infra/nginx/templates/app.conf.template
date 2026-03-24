@@ -1,0 +1,110 @@
+#DEFAULT
+server {
+  listen ${LISTEN_PORT} default_server;
+  server_name _;
+  return 444;
+}
+
+#TEST
+
+# FRONT CONTRACT
+server {
+  listen ${LISTEN_PORT};
+  server_name ${CONTRACT_DOMAIN};
+
+  location / {
+    proxy_pass http://HOGS_CARRIER_FRONTEND_CONTRACT:3000;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+# FRONT EMAIL-VERIFY
+server {
+  listen ${LISTEN_PORT};
+  server_name ${EMAIL_VERIFY_DOMAIN};
+
+  location / {
+    proxy_pass http://HOGS_CARRIER_FRONTEND_EMAIL:3001;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+# API contract
+server {
+  listen ${LISTEN_PORT};
+  server_name ${API_CONTRACT_DOMAIN};
+
+  location / {
+    proxy_pass http://HOGS_CARRIER_BACKEND_CONTRACT:4000;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+# MINIO WEB
+server {
+  listen ${LISTEN_PORT};
+  server_name ${S3_UI_DOMAIN};
+
+  location / {
+    proxy_pass http://HOGS_CARRIER_INFRA_S3:9001;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+#PANEL SERVICE API
+server {
+  listen ${LISTEN_PORT};
+  server_name ${API_PANEL_DOMAIN};
+
+   location / {
+    proxy_pass http://HOGS_CARRIER_BACKEND_PANEL:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+server {
+  listen ${LISTEN_PORT};
+  server_name ${PANEL_DOMAIN};
+
+   location / {
+    proxy_pass http://HOGS_CARRIER_FRONTEND_PANEL:3002;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+server {
+  listen ${LISTEN_PORT};
+  server_name ${API_EMAIL_VERIFY_DOMAIN};
+
+   location / {
+    proxy_pass http://HOGS_CARRIER_BACKEND_EMAIL:8081;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}

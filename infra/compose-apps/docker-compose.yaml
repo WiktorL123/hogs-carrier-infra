@@ -1,0 +1,190 @@
+version: '3.9'
+name: HOGS_CARRIER_APPS
+
+services:
+  panel-backend-service:
+    container_name: HOGS_CARRIER_BACKEND_PANEL
+    image: ghcr.io/hogs-inz/v2-backend/panel-backend-service
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      POSTGRES_URL: ${POSTGRES_URL}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_MAIL_PASSWORD: ${PANEL_SPRING_MAIL_PASS}
+      JWT_SECRET: ${PANEL_JWT_SECRET}
+      JWT_EXPIRATION: ${PANEL_JWT_EXPIRATION}
+    ports:
+      - '8080:8080'
+    networks:
+      backend_net:
+        aliases:
+          - panel-backend-service
+      vps_net:
+        aliases:
+          - panel-backend-service
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'curl -f http://localhost:8080/actuator/health || exit 1']
+      retries: 3
+      interval: 14s
+      timeout: 10s
+
+
+  contract-backend-service:
+    container_name: HOGS_CARRIER_BACKEND_CONTRACT
+    image: ghcr.io/hogs-inz/v1-backend/contract-backend-service
+    env_file: .env
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 4000
+
+      HOGS_API_BASE_URL: ${HOGS_API_BASE_URL}
+      HOGS_API_LOGIN_URL: ${HOGS_API_LOGIN_URL}
+      HOGS_API_GET_CONTRACT_URL: ${HOGS_API_GET_CONTRACT_URL}
+      HOGS_API_DOCUMENT_URL: ${HOGS_API_DOCUMENT_URL}
+      HOGS_API_COORDINATORS_URL: ${HOGS_API_COORDINATORS_URL}
+      HOGS_API_ARS_HASH: ${HOGS_API_ARS_HASH}
+      HOGS_API_LOGIN: ${HOGS_API_LOGIN}
+      HOGS_API_PASSWORD: ${HOGS_API_PASSWORD}
+
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_CONTRACT_DB: ${REDIS_CONTRACT_DB}
+      CACHE_CONTRACT_KEY_PREFIX: ${CACH_CONTRACT_KEY_PREFIX}
+      CACHE_CONTRACT_TTL: ${CACHE_CONTRACT_TTL}
+
+      MONGO_URI_CONTRACT: ${MONGO_CONTRACT_URI}
+      MONGO__NAME_CONTRACT: ${MONGO_CONTRACT_NAME}
+      MONGO_PASSWORD_CONTRACT: ${MONGO_CONTRACT_PASSWORD}
+      MONGO_USER_CONTRACT: ${MONGO_CONTRACT_USER}
+      MONGO_AUTH_DB_CONTRACT: ${MONGO_CONTRACT_AUTH_DB}
+
+      S3_ENDPOINT: ${S3_ENDPOINT}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      S3_BUCKET: ${S3_BUCKET}
+
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+
+    ports:
+      - '4000:4000'
+    networks:
+      backend_net:
+        aliases:
+          - contract-backend-service
+      vps_net:
+        aliases:
+          - contract-backend-service
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'curl -fsS http://localhost:4000/health >/dev/null || exit 1',
+        ]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+
+  email-verify-backend-service:
+    container_name: HOGS_CARRIER_BACKEND_EMAIL
+    image: ghcr.io/hogs-inz/v1-backend/email-verify-backend-service
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8081
+
+      SPRING_DATA_MONGODB_URI: ${MONGO_EMAIL_URI}
+
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+      REDIS_EMAIL_DB: ${REDIS_EMAIL_DB}
+      CACHE_EMAIL_TTL: ${CACHE_EMAIL_TTL}
+      CACHE_EMAIL_KEY_PREFIX: ${CACHE_EMAIL_KEY_PREFIX}
+
+      ABSTRACT_API_KEY: ${ABSTRACT_API_KEY}
+      ABSTRACT_BASE_URL: ${ABSTRACT_BASE_URL}
+
+      HOGS_API_BASE_URL: ${HOGS_API_BASE_URL}
+      HOGS_API_ARS_HASH: ${HOGS_API_ARS_HASH}
+      HOGS_API_LOGIN: ${HOGS_API_LOGIN}
+      HOGS_API_PASSWORD: ${HOGS_API_PASSWORD}
+
+      
+
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '--spider',
+          '-q',
+          'http://localhost:8081/actuator/health',
+        ]
+      interval: 1h
+      timeout: 10s
+      retries: 1
+      start_period: 30s
+    ports:
+      - '8081:8081'
+    networks:
+      backend_net:
+        aliases:
+          - email-verify-backend-service
+      vps_net:
+        aliases:
+          - email-verify-backend-service
+
+
+  contract-frontend-app:
+    container_name: HOGS_CARRIER_FRONTEND_CONTRACT
+    image: ghcr.io/hogs-inz/v1-frontend/contract-frontend-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - NEXT_PUBLIC_API_URL=${CONTRACT_API_URL}
+    ports:
+      - '3000:3000'
+    networks:
+      vps_net:
+        aliases:
+          - contract-frontend-app
+
+  email-verify-frontend-app:
+    container_name: HOGS_CARRIER_FRONTEND_EMAIL
+    image: ghcr.io/hogs-inz/v1-frontend/email-verify-frontend-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - PORT=3001
+      - NEXT_PUBLIC_API_URL=${EMAIL_VERIFY_API_URL}
+    ports:
+      - '3001:3001'
+    networks:
+      vps_net:
+        aliases:
+          - email-verify-frontend-app
+  panel-frontend-app:
+    container_name: HOGS_CARRIER_FRONTEND_PANEL
+    image: ghcr.io/hogs-inz/v2-frontend/panel-frontend-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - NEXT_PUBLIC_API_URL=${PANEL_API_URL}
+      - PORT=3002
+    ports:
+      - '3002:3002'
+    networks:
+      vps_net:
+        aliases:
+          - panel-frontend-app
+networks:
+  backend_net:
+    external: true
+  vps_net:
+    external: true

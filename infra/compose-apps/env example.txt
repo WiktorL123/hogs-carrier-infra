@@ -1,0 +1,79 @@
+# ==========================================
+# BAZY DANYCH (URIs dla KONTENERÓW)
+# ==========================================
+
+MONGO_CONTRACT_URI
+
+MONGO_CONTRACT_NAME=
+MONGO_CONTRACT_USER=
+MONGO_CONTRACT_PASSWORD=
+MONGO_CONTRACT_AUTH_DB=
+MONGO_CONTRACT_PORT
+MONGO_EMAIL_URI=
+MONGO_EMAIL_NAME=
+MONGO_EMAIL_USER=
+MONGO_EMAIL_PASSWORD=
+MONGO_EMAIL_AUTH_DB=
+MONGO_EMAIL_PORT=
+#MONGO_EMAIL_URI=
+#MONGO_EMAIL_NAME=
+#MONGO_EMAIL_USER=
+#MONGO_EMAIL_PASSWORD=
+#MONGO_EMAIL_AUTH_DB=
+#MONGO_EMAIL_PORT=
+
+
+# Redis (Port wewn: 6379)
+REDIS_HOST=
+REDIS_PORT
+
+REDIS_PASSWORD=
+CACH_CONTRACT_KEY_PREFIX=cache_contract
+
+CACHE_CONTRACT_TTL=100    
+REDIS_CONTRACT_DB=0
+
+CACHE_EMAIL_KEY_PREFIX=cache_email
+CACHE_EMAIL_TTL=100s
+REDIS_EMAIL_DB=1
+
+# S3 Miniio - dla aplikacji contract
+# S3_ENDPOINT=
+# S3_REGION=e
+# S3_BUCKET=
+# S3_ACCESS_KEY=
+# S3_SECRET_KEY=
+# S3_FORCE_PATH_STYLE=
+S3_ENDPOINT=
+S3_REGION=
+S3_BUCKET=t
+S3_ACCESS_KEY=
+S3_SECRET_KEY=
+S3_FORCE_PATH_STYLE
+
+# APLIKACJE
+NODE_ENV=production
+GOOGLE_API_KEY=AIzaSyBVQ2NbdWD0PYcek7fYsetqSZfHorrLbBU
+# HOGS Communication
+
+HOGS_API_BASE_URL=
+HOGS_API_LOGIN_URL=
+HOGS_API_DOCUMENT_URL=
+
+NEXT_PUBLIC_CONTRACT_URL=http://contract.hogs-carrier.inz.ovh
+HOGS_API_COORDINATORS_URL= to co po base url od /v1/
+HOGS_API_GET_CONTRACT_URL=jw
+
+ABSTRACT_API_KEY=
+ABSTRACT_BASE_URL=
+HOGS_API_ARS_HASH=
+HOGS_API_LOGIN=
+HOGS_API_PASSWORD=
+# Frontend Public URLs (Dostępne z przeglądarki)
+
+# Lokalnie używamy domen .localhost skonfigurowanych w Nginx
+#CONTRACT_API_URL=http://api.contract.hogs-carrier.inz.ovh
+#CONTRACT_API_URL=http://api.contract.hogs-carrier.localhost
+EMAIL_VERIFY_API_URL=http://api.email-verify.hogs-carrier.inz.ovh
+
+

@@ -1,0 +1,36 @@
+#proxy
+CONTRACT_DOMAIN=contract.hogs-carrier.inz.ovh
+EMAIL_VERIFY_DOMAIN=email-verify.hogs-carrier.inz.ovh
+PANEL_DOMAIN=panel.hogs-carrier.inz.ovh
+API_CONTRACT_DOMAIN=api.contract.hogs-carrier.inz.ovh
+API_EMAIL_VERIFY_DOMAIN=api.email-verify.hogs-carrier.inz.ovh
+API_PANEL_DOMAIN=api.panel.hogs-carrier.inz.ovh
+REDIS_UI_DOMAIN=redis-ui.inz.ovh
+S3_UI_DOMAIN=s3-ui.inz.ovh
+LISTEN_PORT=
+#mongodb - contract
+MONGO_CONTRACT_NAME=
+MONGO_CONTRACT_USER=
+MONGO_CONTRACT_PASSWORD=
+MONGO_CONTRACT_AUTH_DB=
+MONGO_CONTRACT_PORT=
+#mongodb - email
+MONGO_EMAIL_NAME=
+MONGO_EMAIL_USER=
+MONGO_EMAIL_PASSWORD=
+MONGO_EMAIL_AUTH_DB=
+MONGO_EMAIL_PORT=
+# redis
+REDIS_PORT=
+REDIS_PASSWORD=
+#S3 - miniIO - contract
+S3_PROVIDER=
+S3_REGION=
+S3_BUCKET
+S3_ACCESS_KEY=
+S3_SECRET_KEY=!
+S3_API_PORT=
+S3_CONSOLE_PORT=
+S3_FORCE_PATH_STYLE=
+
+
