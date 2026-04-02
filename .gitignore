@@ -4,4 +4,4 @@ infra/compose-apps/docker-compose.local.yaml
 infra/compose-infra/docker-compose.local.yaml
 nginx/.env
 .env
-**/.DS_Store/**
+.DS_Store
